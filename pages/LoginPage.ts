@@ -1,4 +1,4 @@
-import { Locator, Page } from "@playwright/test";
+import { expect, Locator, Page } from "@playwright/test";
 import { Common } from "../Utils/Common";
 
 export class LoginPage{
@@ -6,7 +6,7 @@ export class LoginPage{
     readonly Username:Locator;
     readonly Password:Locator;
     readonly LoginButton:Locator;
-    readonly WelcomeMsg:Locator;
+    readonly ClearButton:Locator;
 
     constructor(page:Page){
 
@@ -14,7 +14,8 @@ export class LoginPage{
         this.Username = page.locator("[name='txtUserName']");
         this.Password = page.locator("[name='txtPassword']");
         this.LoginButton = page.getByRole("button", {name: "Login"});
-        this.WelcomeMsg = page.getByText("Welcome Maheshreddy",{exact:true});
+        this.ClearButton = page.getByRole('button', {name: "Clear"});
+        
 
     }
 
@@ -26,9 +27,9 @@ export class LoginPage{
         
 
     }
-
-    async getWelcomeMessage():Promise<string|null>{
-        return await this.WelcomeMsg.textContent();
+    async clickClearButton():Promise<void>{
+        await this.ClearButton.click();
     }
-    
+
+   
 }
